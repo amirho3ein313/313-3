@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X-Wing</title>
+  <link href="./css/style_no_stats.css" rel="stylesheet">
+  <link href="./css/resultbox.css" rel="stylesheet">
+  <link href="./css/instructionbox.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: #000;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'Verdana', sans-serif;
+    }
+
+    /* انیمیشن حرکت آرام */
+    @keyframes floatText {
+      0% { transform: translateY(0); opacity: 0.9; }
+      50% { transform: translateY(-2px); opacity: 1; }
+      100% { transform: translateY(0); opacity: 0.9; }
+    }
+
+    /* متن بالای صفحه */
+    #topText {
+      position: fixed;
+      top: 2%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Verdana', sans-serif;
+      font-size: clamp(16px, 2vw, 22px);
+      color: #fff;
+      text-shadow: 0 0 2px rgba(255,255,255,0.3);
+      z-index: 1000;
+      animation: floatText 3s infinite;
+      text-align: center;
+      padding: 0 5px;
+    }
+
+    /* لینک پایین صفحه */
+    #bottomLink {
+      position: fixed;
+      bottom: 2%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Verdana', sans-serif;
+      font-size: clamp(14px, 2vw, 18px);
+      color: #00ffff;
+      text-shadow: 0 0 2px rgba(0,255,255,0.3);
+      z-index: 1000;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    /* دکمه اطلاعات */
+    #infobutton {
+      position: fixed;
+      top: 2%;
+      right: 2%;
+      z-index: 1000;
+    }
+
+    /* جعبه اطلاعات */
+    #info {
+      position: fixed;
+      top: 10%;
+      right: 2%;
+      max-width: 90%;
+      background: rgba(0,0,0,0.8);
+      color: #ffffff;
+      font-family: 'Verdana', sans-serif;
+      font-size: clamp(12px, 2vw, 16px);
+      padding: 10px 15px;
+      border-radius: 8px;
+      display: none;
+      line-height: 1.4;
+      z-index: 1000;
+    }
+
+    #info b {
+      font-size: clamp(14px, 2.2vw, 18px);
+    }
+
+    /* جعبه نتایج و دستورالعمل */
+    #resultbox, #instructionbox {
+      max-width: 90%;
+      margin: auto;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Verdana', sans-serif;
+      color: #777777;
+    }
+
+    #instructionbox img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Canvas تمام صفحه */
+    #container canvas {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- متن بالای صفحه -->
+  <div id="topText">Game by Amirhossein Amani</div>
+
+  <!-- لینک پایین صفحه -->
+  <a id="bottomLink" href="https://web.eitaa.com/#@amirhossein_amani" target="_blank">A . H . A</a>
+
+  <!-- دکمه اطلاعات -->
+  <div id="infobutton">
+    <a href="javascript:toggleInfo()"><img border="0" src="./img/i.png" style="width:32px; height:32px;"></a>
+  </div>
+
+  <!-- جعبه اطلاعات -->
+  <div id="info">
+    <b>X-Wing</b><br>
+    Move mouse to control, left = flip, right = fire.<br>
+    (Or Arrowkeys, space = flip, ctrl = fire.)
+    <p>Some simple game test. Try to get as far as possible in the trench run.<br>
+    Fullscreen recommended, press F11. Or 'F'.
+  </div>
+
+  <!-- جعبه نتایج -->
+  <div id="resultbox"></div>
+
+  <!-- جعبه دستورالعمل -->
+  <div id="instructionbox">
+    <img src="./img/instructions.png" alt="Instructions">
+  </div>
+
+  <!-- کانتینر بازی -->
+  <div id="container">
+    <canvas></canvas>
+  </div>
+
+  <!-- جاوااسکریپت‌ها -->
+  <script src="./vendor/three.js"></script>
+  <script src="./vendor/Tween.js"></script>
+  <script src="./js/ShaderExtras.js"></script>
+  <script src="./js/EffectComposer.js"></script>
+  <script src="./js/MaskPass.js"></script>
+  <script src="./js/RenderPass.js"></script>
+  <script src="./js/BloomPass.js"></script>
+  <script src="./js/ShaderPass.js"></script>
+  <script src="./js/FilmPass.js"></script>
+  <script src="./js/THREEx.WindowResize.js"></script>
+  <script src="./js/info.js"></script>
+  <script src="./js/sound.js"></script>
+  <script src="./js/app.js"></script>
+
+</body>
+</html>
